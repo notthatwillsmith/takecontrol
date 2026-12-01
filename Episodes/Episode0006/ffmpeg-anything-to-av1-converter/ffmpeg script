@@ -1,0 +1,6 @@
+for f in *.mkv
+    set base (string replace -r '\.mkv$' '' -- $f)
+    ffmpeg -n -hwaccel cuda -i $f \
+        -map 0:v:0 -map 0:a:0 -c:v av1_nvenc -preset p6 -tune hq -rc vbr -cq 30 -b:v 0 \
+        -multipass fullres -spatial-aq 1 -pix_fmt p010le -c:a copy $base.av1.mkv
+end
